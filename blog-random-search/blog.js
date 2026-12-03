@@ -18,8 +18,9 @@
 
   function revealEquation(realign = false) {
     const id = window.location.hash.slice(1);
-    if (!equationNumbers.has(id)) return;
-    const equation = document.getElementById(id);
+    const equation = id && document.getElementById(id);
+    // Equations, and collapsible notes linked directly, open their enclosing notes.
+    if (!equation || !(equationNumbers.has(id) || equation.matches("details"))) return;
     let details = equation.closest("details");
     let opened = false;
     while (details) {
