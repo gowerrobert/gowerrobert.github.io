@@ -54,7 +54,7 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.12em; }
 .equation mtd:nth-child(2) { text-align: center; }
 .equation mtd:nth-child(3) { text-align: left; }
 .small-note { font-size: .9rem; color: var(--muted); }
-.prose details { margin: 25px 0; border-block: 1px solid var(--rule); padding: 15px 0; }
+.prose details, .results-comparison details { margin: 25px 0; border-block: 1px solid var(--rule); padding: 15px 0; }
 summary { cursor: pointer; font-weight: 500; }
 .post-citation { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--rule); }
 .citation-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }

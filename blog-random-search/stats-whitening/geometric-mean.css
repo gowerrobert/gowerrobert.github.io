@@ -1,0 +1,41 @@
+.geometric-figure .experiment-heading h3 {
+  margin: 0;
+  font: 500 1.4rem "Source Serif 4", Georgia, serif;
+}
+.geometric-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 22px;
+  margin: 22px 0 12px;
+}
+.geometric-controls input { accent-color: var(--math-variance); }
+.geometric-controls output { color: var(--math-variance); }
+.geometric-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0;
+  font-size: .9rem;
+}
+.geometric-legend .arithmetic { color: var(--accent-2); }
+.geometric-legend .geometric { color: var(--accent); }
+.geometric-legend .arithmetic .legend-line { border-top-style: dashed; }
+.geometric-figure canvas {
+  display: block;
+  width: 100%;
+  background: transparent;
+}
+.geometric-surface { height: 410px; touch-action: pan-y; cursor: grab; }
+.geometric-surface:active { cursor: grabbing; }
+.geometric-surface:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.geometric-profile { height: 235px; }
+.geometric-profile-heading { margin: 12px 0 0; font-size: 1rem; font-weight: 500; }
+.geometric-hint, .geometric-status { font-size: .9rem; color: var(--muted); }
+.geometric-figure figcaption { font-size: .9rem; }
+.geometric-fallback { background: transparent; }
+@media (max-width: 600px) {
+  .geometric-controls { grid-template-columns: 1fr; gap: 16px; }
+  .geometric-controls button { justify-self: start; }
+  .geometric-surface { height: 320px; }
+}

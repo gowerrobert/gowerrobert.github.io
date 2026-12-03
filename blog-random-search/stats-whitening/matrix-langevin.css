@@ -1,0 +1,40 @@
+.langevin-figure .experiment-heading h3 {
+  margin: 0;
+  font: 500 1.4rem "Source Serif 4", Georgia, serif;
+}
+.langevin-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin: 24px 0 8px;
+}
+.langevin-controls[hidden] { display: none; }
+.langevin-controls .range-label { font-size: .9rem; }
+.langevin-controls .math-mean output { color: var(--math-mean); }
+.langevin-controls .math-variance output { color: var(--math-variance); }
+#langevin-mean { accent-color: var(--math-mean); }
+#langevin-variance { accent-color: var(--math-variance); }
+.langevin-controls input:disabled { opacity: .4; }
+.langevin-plot {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 8px auto;
+  background: transparent;
+}
+.langevin-plot .langevin-axis { stroke: var(--rule); stroke-width: 1; }
+.langevin-plot .langevin-ring { fill: none; stroke: var(--rule); stroke-width: 12; }
+.langevin-plot .langevin-density { fill: none; stroke: var(--math-variance); stroke-width: 12; }
+.langevin-plot .langevin-sample { fill: var(--text); stroke: var(--panel); stroke-width: 1.2; }
+.langevin-plot .langevin-mean { stroke: var(--math-mean); stroke-width: 2.5; }
+.langevin-plot .langevin-arrowhead { fill: var(--math-mean); }
+.langevin-plot text { fill: var(--muted); font: 14px Inter, system-ui, sans-serif; }
+.langevin-plot .langevin-origin { fill: var(--text); }
+.langevin-status { text-align: center; font-size: .9rem; color: var(--muted); }
+.langevin-figure figcaption { font-size: .9rem; }
+@media (max-width: 600px) {
+  .langevin-controls { grid-template-columns: 1fr; gap: 16px; }
+  .langevin-controls button { justify-self: start; }
+}
