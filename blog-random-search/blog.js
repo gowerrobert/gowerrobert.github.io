@@ -82,4 +82,37 @@
 
     button.hidden = false;
   });
+
+  // Display equations use the same size as inline math (MathJax scales inline math to match the
+  // text font, but not display math). Equations wider than the column shrink instead of scrolling.
+  const MIN_EQUATION_SCALE = 0.5;
+  function inlineMathScale() {
+    const inline = document.querySelector('mjx-container:not([display="true"])[style*="font-size"]');
+    const percent = inline ? parseFloat(inline.style.fontSize) : NaN;
+    return Number.isFinite(percent) && percent > 0 ? percent / 100 : 1;
+  }
+  function fitEquations() {
+    const base = inlineMathScale();
+    document.querySelectorAll(".equation-scroll").forEach((box) => {
+      const math = box.querySelector('mjx-container[display="true"]');
+      if (!math) return;
+      math.style.fontSize = `${(base * 100).toFixed(1)}%`;
+      const available = box.clientWidth;
+      const inner = math.querySelector("mjx-math") || math;
+      const natural = inner.getBoundingClientRect().width;
+      if (!available || !natural) return; // Hidden, for example inside a closed note.
+      const fit = (available - 4) / natural;
+      if (fit < 1) math.style.fontSize = `${(base * Math.max(MIN_EQUATION_SCALE, fit) * 100).toFixed(1)}%`;
+      box.classList.toggle("equation-fitted", fit >= MIN_EQUATION_SCALE);
+    });
+  }
+  let fitFrame = 0;
+  const scheduleFit = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitEquations); };
+  window.addEventListener("math-rendered", scheduleFit);
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("load", scheduleFit);
+  if (document.fonts) document.fonts.ready.then(scheduleFit);
+  // Equations inside collapsible notes can only be measured once the note is open.
+  document.addEventListener("toggle", (event) => { if (event.target.open) scheduleFit(); }, true);
+  document.querySelectorAll("[data-figure-target]").forEach((button) => button.addEventListener("click", scheduleFit));
 }());

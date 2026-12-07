@@ -44,6 +44,7 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.12em; }
 .numbered-equation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; overflow: visible; scroll-margin-top: 120px; }
 .equation-scroll { min-width: 0; overflow-x: auto; padding: 5px 2px; }
 .equation-scroll math { min-width: max-content; }
+.equation-scroll.equation-fitted { overflow-x: hidden; }
 .equation-number { color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
 .equation-ref { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .numbered-equation:target { outline: 1px solid var(--accent); outline-offset: 7px; border-radius: 2px; }
