@@ -144,3 +144,30 @@ input[type="range"] { width: 100%; margin: 12px 0 0; accent-color: var(--accent)
   .plot-buttons button { padding: 7px 8px; }
   .experiment th, .experiment td { font-size: .74rem; }
 }
+/* Diagonal vs Kronecker covariance figure */
+.structure-figure { margin: 28px 0 32px; }
+.sm-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.sm-panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sm-panel + .sm-panel { border-left: 1px solid var(--rule); padding-left: 28px; }
+.sm-panels.sm-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.sm-three .sm-panel + .sm-panel { padding-left: 18px; }
+.sm-three .sm-name { white-space: nowrap; font-size: .92rem; }
+.sm-cost { margin: 0; font-size: 1.15rem; }
+.sm-name { margin: 2px 0 10px; font-weight: 650; }
+.sm-factors { display: flex; align-items: flex-end; justify-content: center; gap: 10px; min-height: 92px; margin-bottom: 14px; }
+.sm-formula { margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; align-self: center; }
+.sm-formula span { font-size: .82rem; color: var(--muted); }
+.sm-factor { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sm-factor .sm-matrix { width: 62px; }
+.sm-factor:last-of-type .sm-matrix { width: 47px; }
+.sm-otimes { align-self: center; margin-top: 18px; font-size: 1.2rem; color: var(--muted); }
+.sm-matrix { display: block; width: 100%; max-width: 230px; height: auto; }
+.sm-frame { fill: none; stroke: var(--rule); }
+.sm-cell { fill: var(--math-variance); }
+.sm-zero { fill: var(--rule); fill-opacity: .35; }
+.sm-block { stroke: var(--muted); stroke-opacity: .45; stroke-width: 1; }
+.structure-figure figcaption { margin-top: 14px; color: var(--muted); font-size: .85rem; line-height: 1.65; }
+@media (max-width: 600px) {
+  .sm-panels, .sm-panels.sm-three { grid-template-columns: 1fr; }
+  .sm-panel + .sm-panel, .sm-three .sm-panel + .sm-panel { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 22px; }
+}
