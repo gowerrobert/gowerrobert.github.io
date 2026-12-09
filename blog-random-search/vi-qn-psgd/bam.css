@@ -1,0 +1,27 @@
+.bam-figure .experiment-heading h3 {
+  margin: 0;
+  font: 500 1.4rem "Source Serif 4", Georgia, serif;
+}
+.bam-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  align-items: end;
+  margin: 22px 0 12px;
+}
+.bam-controls[hidden] { display: none; }
+.bam-targets, .bam-buttons { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+.bam-controls input[type="range"] { width: 100%; accent-color: var(--math-variance); }
+.bam-plot {
+  display: block;
+  margin: 8px auto;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.bam-plot[hidden] { display: none; }
+.bam-status { text-align: center; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.bam-figure figcaption { font-size: .9rem; }
+@media (max-width: 600px) {
+  .bam-controls { grid-template-columns: 1fr; gap: 14px; }
+}

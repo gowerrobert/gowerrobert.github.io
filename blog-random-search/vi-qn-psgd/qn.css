@@ -1,0 +1,41 @@
+.qn-figure .experiment-heading h3 {
+  margin: 0;
+  font: 500 1.4rem "Source Serif 4", Georgia, serif;
+}
+.qn-contour { fill: none; stroke: var(--rule); stroke-width: 1.3; }
+.qn-path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+.qn-dot { fill: var(--accent); }
+.qn-start, .qn-star { fill: var(--text); }
+.qn-wolfe-figure { margin: 22px 0; }
+.qn-wolfe { display: block; width: 100%; height: auto; }
+.qn-wolfe text { fill: var(--muted); font: 13px Inter, system-ui, sans-serif; }
+.qn-wolfe .qn-band-label { fill: var(--text); font-weight: 600; }
+.qn-wolfe .qn-neg-label { fill: var(--accent-2); font-weight: 600; }
+.qn-band-neg { fill: var(--accent-2); fill-opacity: .1; }
+.qn-band-wolfe { fill: var(--accent); fill-opacity: .14; }
+.qn-axis { stroke: var(--muted); stroke-width: 1; }
+.qn-zero { stroke: var(--rule); stroke-width: 1; }
+.qn-armijo { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.qn-curve { fill: none; stroke: var(--text); stroke-width: 2.2; }
+.qn-curve-neg { fill: none; stroke: var(--accent-2); stroke-width: 3.2; stroke-linecap: round; }
+.qn-wolfe-figure figcaption { color: var(--muted); font-size: .85rem; line-height: 1.65; }
+.qn-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items: end; margin: 22px 0 12px; }
+.qn-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.qn-gd-control .range-label output { color: var(--accent-2); }
+.qn-controls .qn-gd-control input[type="range"] { accent-color: var(--accent-2); }
+.qn-controls[hidden] { display: none; }
+.qn-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+.qn-legend { display: flex; gap: 16px; margin: 0; font-size: .85rem; }
+.qn-key::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: currentColor; }
+.qn-key-gd, .qn-gd-text { color: var(--accent-2); }
+.qn-key-newton, .qn-newton-text { color: var(--accent); }
+.qn-plot { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px auto; border: 1px solid var(--rule); border-radius: 4px; }
+.qn-plot[hidden] { display: none; }
+.qn-path.qn-gd { stroke: var(--accent-2); }
+.qn-dot.qn-gd { fill: var(--accent-2); }
+.qn-path.qn-newton { stroke: var(--accent); stroke-width: 2.4; }
+.qn-dot.qn-newton { fill: var(--accent); }
+.qn-status { text-align: center; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+@media (max-width: 600px) {
+  .qn-controls { grid-template-columns: 1fr; gap: 12px; }
+}
