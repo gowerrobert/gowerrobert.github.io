@@ -39,3 +39,30 @@
 @media (max-width: 600px) {
   .qn-controls { grid-template-columns: 1fr; gap: 12px; }
 }
+/* Interactive Wolfe line search */
+.qn-wolfe-figure.experiment { transition: border-color .2s, box-shadow .2s; }
+.qn-wolfe-figure.is-wolfe { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+.qn-wolfe-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 12px; }
+.qn-wolfe-controls[hidden] { display: none; }
+.qn-wolfe-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+.qn-wolfe-checks { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; }
+.qn-wolfe-checks li { margin: 0; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; font-size: .8rem; color: var(--muted); background: var(--bg); transition: border-color .2s, background-color .2s, color .2s; }
+.qn-wolfe-checks li::before { content: "✗ "; font-weight: 700; }
+.qn-check-name { display: block; font-weight: 650; margin-bottom: 2px; }
+.qn-wolfe-checks li.is-ok { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.qn-wolfe-checks li.is-ok::before { content: "✓ "; color: var(--accent); }
+.qn-wolfe-checks li.is-bad { color: var(--text); border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
+.qn-wolfe-checks li.is-bad::before { color: var(--accent-2); }
+.qn-wolfe { cursor: ew-resize; touch-action: none; }
+.qn-band-wolfe { transition: fill-opacity .2s; }
+.qn-band-wolfe.is-lit { fill-opacity: .32; }
+.qn-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.qn-tangent { stroke: var(--accent-2); stroke-width: 2.2; stroke-linecap: round; }
+.qn-tangent.is-ok { stroke: var(--accent); }
+.qn-alpha-dot { fill: var(--text); stroke: var(--panel); stroke-width: 2; }
+.qn-alpha-dot.is-wolfe { fill: var(--accent); }
+@media (max-width: 600px) {
+  .qn-wolfe-checks { grid-template-columns: 1fr; }
+}
+.qn-wolfe[hidden] { display: none; }
+.qn-wolfe-checks li { min-width: 0; overflow-x: auto; }
